@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Entrando…</title>
+</head>
+<body>
+  <p style="font-family:sans-serif">Concluindo o login…</p>
+  <script src="vendor/msal-redirect-bridge.min.js"></script>
+  <script>
+    msalRedirectBridge.broadcastResponseToMainFrame().catch(function (err) {
+      console.error("Erro ao concluir o login:", err);
+    });
+  </script>
+</body>
+</html>

@@ -127,6 +127,7 @@
   <div class="btn-row">
     <button class="primary" id="import-btn">Importar CSV</button>
     <button id="template-btn">Baixar modelo</button>
+    <button class="primary" id="sp-btn" style="display:none">Entrar</button>
   </div>
   <input type="file" id="csv-input" accept=".csv,text/csv" style="display:none">
   <div id="import-status">Nenhum CSV importado ainda — grade vazia.</div>
@@ -167,6 +168,8 @@
 <div id="hint">arraste = girar &middot; scroll = zoom &middot; shift+arraste = mover &middot; clique num box para ver detalhes</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="config.js"></script>
+<script src="vendor/msal-browser.min.js"></script>
 <script>
 (function(){
   "use strict";
@@ -1666,6 +1669,9 @@
     showImportStatus(`Importado: ${patiosResumo}. ${totalContainers} linhas de container lidas; ${displayedContainers} desenhados. Exibindo ${activePatioId}.`,warnings);
   }
 
+  // Usado por sharepoint.js para carregar o CSV direto do SharePoint.
+  window.patioImportCSV = importCSVData;
+
   document.getElementById("import-btn").onclick = () => document.getElementById("csv-input").click();
   document.getElementById("csv-input").addEventListener("change", e => {
     const file = e.target.files[0];
@@ -1734,5 +1740,6 @@
 
 })();
 </script>
+<script src="sharepoint.js"></script>
 </body>
 </html>
