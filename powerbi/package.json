@@ -1,6 +1,6 @@
 {
   "name": "patio3d-powerbi",
-  "description": "Visual do Power BI com o p\u00e1tio de cont\u00eaineres em 3D",
+  "description": "Visual do Power BI com o pátio de contêineres em 3D",
   "version": "1.1.0",
   "private": true,
   "scripts": {
@@ -19,5 +19,9 @@
     "eslint-plugin-powerbi-visuals": "1.1.2",
     "powerbi-visuals-tools": "7.2.2",
     "typescript": "5.5.4"
+  },
+  "overrides": {
+    "websocket-driver": "0.8.3",
+    "uuid": "11.1.1"
   }
 }
