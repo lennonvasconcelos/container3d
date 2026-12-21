@@ -1,0 +1,24 @@
+{
+  "name": "patio3d-powerbi",
+  "description": "Visual do Power BI com o pátio de contêineres em 3D",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "pbiviz start",
+    "package": "pbiviz package",
+    "lint": "eslint .",
+    "test": "node --experimental-strip-types --test test/data.test.mts"
+  },
+  "dependencies": {
+    "powerbi-visuals-api": "5.11.1",
+    "powerbi-visuals-utils-formattingmodel": "6.0.4",
+    "three": "0.128.0"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.8.0",
+    "eslint": "^9.11.1",
+    "eslint-plugin-powerbi-visuals": "^1.0.0",
+    "powerbi-visuals-tools": "7.2.2",
+    "typescript": "5.5.4"
+  }
+}

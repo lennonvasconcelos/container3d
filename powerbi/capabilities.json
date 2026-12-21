@@ -1,0 +1,203 @@
+{
+  "dataRoles": [
+    {
+      "name": "container",
+      "displayName": "Container",
+      "description": "Número do contêiner (coluna CONTAINER)",
+      "kind": "Grouping"
+    },
+    {
+      "name": "ort",
+      "displayName": "Pátio (ORT)",
+      "description": "PT1, PT2 ou PT3 (coluna ORT)",
+      "kind": "Grouping"
+    },
+    {
+      "name": "platz",
+      "displayName": "Endereço (PLATZ)",
+      "description": "Rua-box-altura, por exemplo A-02-1 (coluna PLATZ)",
+      "kind": "Grouping"
+    },
+    {
+      "name": "artikel",
+      "displayName": "Tipo (ID_ARTIKEL)",
+      "description": "Código do tipo do contêiner (coluna ID_ARTIKEL)",
+      "kind": "Grouping"
+    },
+    {
+      "name": "bereich",
+      "displayName": "Área (BEREICH)",
+      "description": "Opcional: só as linhas CT são desenhadas (coluna BEREICH)",
+      "kind": "Grouping"
+    },
+    {
+      "name": "transportadora",
+      "displayName": "Transportadora",
+      "description": "Coluna TRANSPORTADORA",
+      "kind": "Grouping"
+    },
+    {
+      "name": "entrada",
+      "displayName": "Data de entrada",
+      "description": "Coluna DATA_ENTRADA_GE100",
+      "kind": "Grouping"
+    },
+    {
+      "name": "tara",
+      "displayName": "Tara",
+      "description": "Opcional: coluna TARA",
+      "kind": "GroupingOrMeasure"
+    },
+    {
+      "name": "freetime",
+      "displayName": "Free time (dias)",
+      "description": "Opcional: coluna FREE_TIME",
+      "kind": "GroupingOrMeasure"
+    },
+    {
+      "name": "peso",
+      "displayName": "Peso (kg)",
+      "description": "Opcional: coluna PESO_KG",
+      "kind": "GroupingOrMeasure"
+    }
+  ],
+  "dataViewMappings": [
+    {
+      "conditions": [
+        {
+          "container": {
+            "max": 1
+          },
+          "ort": {
+            "max": 1
+          },
+          "platz": {
+            "max": 1
+          },
+          "artikel": {
+            "max": 1
+          },
+          "bereich": {
+            "max": 1
+          },
+          "transportadora": {
+            "max": 1
+          },
+          "entrada": {
+            "max": 1
+          },
+          "tara": {
+            "max": 1
+          },
+          "freetime": {
+            "max": 1
+          },
+          "peso": {
+            "max": 1
+          }
+        }
+      ],
+      "table": {
+        "rows": {
+          "select": [
+            {
+              "for": {
+                "in": "container"
+              }
+            },
+            {
+              "for": {
+                "in": "ort"
+              }
+            },
+            {
+              "for": {
+                "in": "platz"
+              }
+            },
+            {
+              "for": {
+                "in": "artikel"
+              }
+            },
+            {
+              "for": {
+                "in": "bereich"
+              }
+            },
+            {
+              "for": {
+                "in": "transportadora"
+              }
+            },
+            {
+              "for": {
+                "in": "entrada"
+              }
+            },
+            {
+              "for": {
+                "in": "tara"
+              }
+            },
+            {
+              "for": {
+                "in": "freetime"
+              }
+            },
+            {
+              "for": {
+                "in": "peso"
+              }
+            }
+          ],
+          "dataReductionAlgorithm": {
+            "top": {
+              "count": 30000
+            }
+          }
+        }
+      }
+    }
+  ],
+  "objects": {
+    "paineis": {
+      "properties": {
+        "patio": {
+          "type": {
+            "bool": true
+          }
+        },
+        "filtros": {
+          "type": {
+            "bool": true
+          }
+        },
+        "resumo": {
+          "type": {
+            "bool": true
+          }
+        },
+        "dashboard": {
+          "type": {
+            "bool": true
+          }
+        },
+        "busca": {
+          "type": {
+            "bool": true
+          }
+        },
+        "legenda": {
+          "type": {
+            "bool": true
+          }
+        }
+      }
+    }
+  },
+  "supportsLandingPage": true,
+  "supportsEmptyDataView": true,
+  "suppressDefaultTitle": true,
+  "privileges": []
+}
