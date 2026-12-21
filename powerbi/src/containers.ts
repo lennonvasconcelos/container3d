@@ -1,7 +1,6 @@
 // @ts-nocheck
 /* Modelos e texturas dos contêineres, copiados do index.html da versão web. */
-import * as THREE from "three";
-import { CONTAINER_TYPES } from "./config";
+import * as THREE from "./three";
 
 function shadeColor(hexStr, percent){ const c = new THREE.Color(hexStr); c.offsetHSL(0,0,percent/100); return c.getHex(); }
 function toCss(hexInt){ return "#" + hexInt.toString(16).padStart(6,"0"); }

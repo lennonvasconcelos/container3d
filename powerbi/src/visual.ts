@@ -45,7 +45,7 @@ export class Visual implements IVisual {
         dashboard: p.dashboard.value, busca: p.busca.value, legenda: p.legenda.value
       });
       this.patio.resize(options.viewport.width, options.viewport.height);
-      this.updateData(dataView?.table);
+      this.updateData(dataView?.table, !!dataView?.metadata?.segment);
       this.patio.render();
       this.host.eventService.renderingFinished(options);
     } catch (error) {
@@ -62,7 +62,7 @@ export class Visual implements IVisual {
     this.patio.destroy();
   }
 
-  private updateData(table: powerbi.DataViewTable | undefined) {
+  private updateData(table: powerbi.DataViewTable | undefined, truncated: boolean) {
     this.table = table;
     const columns = table?.columns ?? [];
     const position = new Map<string, number>();
@@ -72,7 +72,7 @@ export class Visual implements IVisual {
 
     // Redimensionar ou mudar a formatação também chama update; só remonta os contêineres se os dados mudaram.
     const values = missing.length ? [] : table?.rows ?? [];
-    const signature = JSON.stringify([[...position], values]);
+    const signature = JSON.stringify([[...position], truncated, values]);
     if (signature === this.signature) return;
     this.signature = signature;
 
@@ -81,7 +81,9 @@ export class Visual implements IVisual {
       position.forEach((i, role) => { (row as unknown as Record<string, Cell>)[role] = r[i] as Cell; });
       return row;
     });
-    this.patio.setData(buildYard(rows, position.has("bereich")));
+    const result = buildYard(rows, position.has("bereich"));
+    if (truncated) result.warnings.unshift("Há mais linhas do que o limite do visual; parte dos contêineres não aparece. Filtre a consulta para trazer só o pátio.");
+    this.patio.setData(result);
   }
 
   private select(rows: number[], multi: boolean) {

@@ -19,10 +19,13 @@ let
     Colunas = {"DATA_ENTRADA_GE100", "CONTAINER", "TRANSPORTADORA", "ID_ARTIKEL", "ORT", "BEREICH", "PLATZ", "TARA", "FREE_TIME", "PESO_KG"},
     Selecionadas = Table.SelectColumns(NomesLimpos, Colunas, MissingField.UseNull),
     Texto = Table.TransformColumns(Selecionadas, {}, each if _ = null then null else Text.Trim(Text.From(_))),
-    SemVazios = Table.SelectRows(Texto, each [CONTAINER] <> null and [CONTAINER] <> ""),
+    // Só entra no relatório o que o pátio desenha: área CT dos pátios PT.
+    SoPatio = Table.SelectRows(Texto, each [CONTAINER] <> null and [CONTAINER] <> ""
+        and [BEREICH] <> null and Text.Upper([BEREICH]) = "CT"
+        and [ORT] <> null and Text.StartsWith(Text.Upper([ORT]), "PT")),
 
     // Coluna extra do tipo data, para usar em segmentações e gráficos. No visual 3D use DATA_ENTRADA_GE100.
-    ComData = Table.AddColumn(SemVazios, "DATA_ENTRADA", each try Date.From(DateTime.FromText([DATA_ENTRADA_GE100], [Culture = "pt-BR"])) otherwise null, type nullable date),
+    ComData = Table.AddColumn(SoPatio, "DATA_ENTRADA", each try Date.From(DateTime.FromText([DATA_ENTRADA_GE100], [Culture = "pt-BR"])) otherwise null, type nullable date),
     Tipos = Table.TransformColumnTypes(ComData, List.Transform(Colunas, each {_, type text}))
 in
     Tipos

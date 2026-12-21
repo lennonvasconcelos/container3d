@@ -1,27 +1,27 @@
 /* Cadastro copiado do index.html da versão web: ao mudar pátios, armadores ou tipos lá, repita aqui. */
-export interface ContainerType { label: string; length: number; width: number; height: number; category: string; sizeClass: string; weightMax: number; code?: string }
+export interface ContainerType { label: string; length: number; width: number; height: number; category: string; sizeClass: string; code?: string }
 export interface Carrier { name: string; color: string; text: string; prefixes: string[]; code?: string }
 export interface Zone { ruas: string[]; boxes: number; x: number; z: number; axes: string; containerRotation: number }
-export interface Patio { area: string; maxTiers: number; layout: string; zones: Zone[] }
+export interface Patio { area: string; zones: Zone[] }
 
 export const CONTAINER_TYPES: Record<string, ContainerType> = {
-  "20DC": {label:"20' Dry Standard", length:6.06, width:2.44, height:2.59, category:"dry",      sizeClass:"20", weightMax:24000},
-  "20HC": {label:"20' High Cube",    length:6.06, width:2.44, height:2.90, category:"dry",      sizeClass:"20", weightMax:24000},
-  "40DC": {label:"40' Dry Standard", length:12.19,width:2.44, height:2.59, category:"dry",      sizeClass:"40", weightMax:30480},
-  "40HC": {label:"40' High Cube",    length:12.19,width:2.44, height:2.90, category:"dry",      sizeClass:"40", weightMax:30480},
-  "45HC": {label:"45' High Cube",    length:13.72,width:2.44, height:2.90, category:"dry",      sizeClass:"45", weightMax:32500},
+  "20DC": {label:"20' Dry Standard", length:6.06, width:2.44, height:2.59, category:"dry",      sizeClass:"20"},
+  "20HC": {label:"20' High Cube",    length:6.06, width:2.44, height:2.90, category:"dry",      sizeClass:"20"},
+  "40DC": {label:"40' Dry Standard", length:12.19,width:2.44, height:2.59, category:"dry",      sizeClass:"40"},
+  "40HC": {label:"40' High Cube",    length:12.19,width:2.44, height:2.90, category:"dry",      sizeClass:"40"},
+  "45HC": {label:"45' High Cube",    length:13.72,width:2.44, height:2.90, category:"dry",      sizeClass:"45"},
 
-  "20RF": {label:"20' Reefer",       length:6.06, width:2.44, height:2.59, category:"reefer",   sizeClass:"20", weightMax:27000},
-  "40RF": {label:"40' Reefer",       length:12.19,width:2.44, height:2.59, category:"reefer",   sizeClass:"40", weightMax:29000},
+  "20RF": {label:"20' Reefer",       length:6.06, width:2.44, height:2.59, category:"reefer",   sizeClass:"20"},
+  "40RF": {label:"40' Reefer",       length:12.19,width:2.44, height:2.59, category:"reefer",   sizeClass:"40"},
 
-  "20OT": {label:"20' Open Top",     length:6.06, width:2.44, height:2.59, category:"opentop",  sizeClass:"20", weightMax:24000},
-  "40OT": {label:"40' Open Top",     length:12.19,width:2.44, height:2.59, category:"opentop",  sizeClass:"40", weightMax:30480},
+  "20OT": {label:"20' Open Top",     length:6.06, width:2.44, height:2.59, category:"opentop",  sizeClass:"20"},
+  "40OT": {label:"40' Open Top",     length:12.19,width:2.44, height:2.59, category:"opentop",  sizeClass:"40"},
 
-  "20FR": {label:"20' Flat Rack",    length:6.06, width:2.44, height:2.30, category:"flatrack", sizeClass:"20", weightMax:34000},
-  "40FR": {label:"40' Flat Rack",    length:12.19,width:2.44, height:2.30, category:"flatrack", sizeClass:"40", weightMax:45000},
+  "20FR": {label:"20' Flat Rack",    length:6.06, width:2.44, height:2.30, category:"flatrack", sizeClass:"20"},
+  "40FR": {label:"40' Flat Rack",    length:12.19,width:2.44, height:2.30, category:"flatrack", sizeClass:"40"},
 
-  "20TK": {label:"20' ISO Tank",     length:6.06, width:2.44, height:2.59, category:"isotank",  sizeClass:"20", weightMax:36000},
-  "40TK": {label:"40' ISO Tank",     length:12.19,width:2.44, height:2.59, category:"isotank",  sizeClass:"40", weightMax:36000}
+  "20TK": {label:"20' ISO Tank",     length:6.06, width:2.44, height:2.59, category:"isotank",  sizeClass:"20"},
+  "40TK": {label:"40' ISO Tank",     length:12.19,width:2.44, height:2.59, category:"isotank",  sizeClass:"40"}
 };
 Object.keys(CONTAINER_TYPES).forEach(k => CONTAINER_TYPES[k].code = k);
 
@@ -167,7 +167,7 @@ export const STATUS_COLOR = { empty:0xf5a623, occupied:0x35d0c0 };
    ========================================================= */
 export const PATIOS: Record<string, Patio> = {
   PT1:{
-    area:"CT", maxTiers:4, layout:"custom",
+    area:"CT",
     zones:[
       // Solicitação anterior: letras e números transpostos.
       // Letras A-D avançam em X; números 01-04 avançam em Z.
@@ -178,7 +178,7 @@ export const PATIOS: Record<string, Patio> = {
   },
 
   PT2:{
-    area:"CT", maxTiers:4, layout:"custom",
+    area:"CT",
     zones:[
       // Conforme a imagem: A-L descem no pátio e 01-04 ficam lado a lado.
       // O CONTÊINER fica no sentido longitudinal da rua (90 graus / eixo Z).
@@ -188,7 +188,7 @@ export const PATIOS: Record<string, Patio> = {
   },
 
   PT3:{
-    area:"CT", maxTiers:3, layout:"custom",
+    area:"CT",
     zones:[
       // Laterais e centro: letras avançam no sentido vertical,
       // números lado a lado, containers no eixo Z.

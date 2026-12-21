@@ -1,6 +1,6 @@
 // @ts-nocheck
 /* Cena 3D e painéis do pátio, adaptados do index.html da versão web para viver dentro de um visual do Power BI. */
-import * as THREE from "three";
+import * as THREE from "./three";
 import { BAY_LENGTH, BAY_WIDTH, CARRIERS, CONTAINER_TYPES, PATIOS, STATUS_COLOR } from "./config";
 import { buildContainerGroup, disposeGroup } from "./containers";
 import { freeTimeStatus } from "./data";
@@ -335,7 +335,7 @@ export function createPatio(element, { onSelect }){
         Containers de 40'/45' continuam usando a altura WMS como andar
         e ficam centralizados no box.
       */
-      const placements = bay.stack.map((c, index) => {
+      const placements = bay.stack.map(c => {
         const typeDef = CONTAINER_TYPES[c.typeCode] || CONTAINER_TYPES["40DC"];
         const wmsPos = Math.max(1, Number(c.altura));
 

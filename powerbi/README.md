@@ -43,12 +43,47 @@ Clique no ícone, aumente o visual para ocupar a página e arraste as colunas da
 - **Importar o arquivo:** no serviço do Power BI, o administrador controla quem pode usar visuais de arquivo ("Permitir visuais criados com o SDK do Power BI") e pode exigir só visuais certificados. Este não é certificado. A alternativa é o administrador publicar o `.pbiviz` em **Portal de administração > Visuais organizacionais**, que não depende dessas duas opções. [Documentação](https://learn.microsoft.com/fabric/admin/organizational-visuals)
 - **Ver o relatório:** quem visualiza precisa de licença Pro ou PPU, a não ser que o relatório esteja numa capacidade Fabric F64 ou maior, ou Premium. [Documentação](https://learn.microsoft.com/power-bi/fundamentals/end-user-features)
 
+## Segurança
+
+- O visual não pede nenhum privilégio ao Power BI (`privileges` vazio) e não contém código de rede, de armazenamento nem de execução dinâmica.
+- `npm run package` roda a auditoria da Microsoft (`--certification-audit`) e depois `test/check-package.mjs`, que falha se algum desses itens voltar ao pacote.
+- Do Three.js entram só as peças usadas, listadas em `src/three.ts`.
+- A consulta do Power Query traz apenas as linhas da área `CT` dos pátios `PT`, e o visual recebe no máximo 5.000 linhas.
+
 ## Desenvolvimento
 
 ```
-npm install
+npm ci            # versões travadas, sem scripts de instalação
 npm test          # regras de leitura dos dados
-npm run package   # gera dist/*.pbiviz
+npm run package   # gera dist/*.pbiviz e confere o conteúdo
 ```
 
 Os pátios, armadores e tipos ficam em `src/config.ts`, copiados do `index.html` da versão web: uma mudança num lugar precisa ser repetida no outro. Ao gerar uma versão nova, aumente `version` em `pbiviz.json` (nos dois lugares) e mantenha o `guid`, para o Power BI atualizar o visual em vez de criar outro.
+
+## Licenças de terceiros
+
+O pacote inclui código de [three](https://github.com/mrdoob/three.js) 0.128.0 e de powerbi-visuals-utils-formattingmodel 6.0.4 (Microsoft), ambos sob a licença MIT.
+
+```
+The MIT License
+
+Copyright © 2010-2021 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+```

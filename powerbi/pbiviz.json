@@ -4,7 +4,7 @@
     "displayName": "Pátio 3D",
     "guid": "patio3DFEEBF5A9AD144D658C8723CB1CDDD06E",
     "visualClassName": "Visual",
-    "version": "1.0.0.0",
+    "version": "1.1.0.0",
     "description": "Pátio de contêineres em 3D, alimentado pelos campos do relatório.",
     "supportUrl": "https://github.com/lennonvasconcelos/container3d",
     "gitHubUrl": "https://github.com/lennonvasconcelos/container3d"
@@ -17,5 +17,5 @@
   "capabilities": "capabilities.json",
   "dependencies": null,
   "stringResources": [],
-  "version": "1.0.0.0"
+  "version": "1.1.0.0"
 }
